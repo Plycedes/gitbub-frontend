@@ -19,16 +19,16 @@ const Navbar = () => {
                     </Link>
                     <div className="hidden md:flex items-center space-x-6">
                         <Link
-                            href="/product"
+                            href="/profile"
                             className="text-gray-300 hover:text-white transition-colors"
                         >
-                            Product
+                            Profile
                         </Link>
                         <Link
-                            href="/solutions"
+                            href="/respositories"
                             className="text-gray-300 hover:text-white transition-colors"
                         >
-                            Solutions
+                            Repositories
                         </Link>
                         <Link
                             href="/open-source"
@@ -37,10 +37,10 @@ const Navbar = () => {
                             Open Source
                         </Link>
                         <Link
-                            href="/pricing"
+                            href="/products"
                             className="text-gray-300 hover:text-white transition-colors"
                         >
-                            Pricing
+                            Products
                         </Link>
                     </div>
                 </div>
