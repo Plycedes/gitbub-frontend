@@ -2,6 +2,8 @@ import { ArrowRight } from "lucide-react";
 import AnimatedHero from "@/components/home/AnimatedHero";
 import Stats from "@/components/home/Stats";
 import Features from "@/components/home/Features";
+import Footer from "@/components/home/Footer";
+import Code from "@/components/home/Code";
 
 export default function HomePage() {
     return (
@@ -26,6 +28,22 @@ export default function HomePage() {
             </section>
 
             <Features />
+            {/* CTA Section */}
+            <section className="relative z-10 px-6 py-20 mt-20">
+                <div className="max-w-4xl mx-auto text-center">
+                    <h2 className="text-4xl font-bold mb-6">
+                        Ready to revolutionize your workflow?
+                    </h2>
+                    <p className="text-xl text-gray-400 mb-8">
+                        Join millions of developers who are already building the future with Gitbub.
+                    </p>
+                    <button className="bg-gradient-to-r from-purple-500 to-cyan-500 hover:from-purple-600 hover:to-cyan-600 px-12 py-4 rounded-lg font-semibold text-xl transition-all duration-200 transform hover:scale-105 hover:shadow-2xl">
+                        Get started for free
+                    </button>
+                </div>
+            </section>
+            <Code />
+            <Footer />
         </div>
     );
 }
