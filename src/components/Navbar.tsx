@@ -25,7 +25,7 @@ const Navbar = () => {
                             Profile
                         </Link>
                         <Link
-                            href="/respositories"
+                            href="/repositories"
                             className="text-gray-300 hover:text-white transition-colors"
                         >
                             Repositories
