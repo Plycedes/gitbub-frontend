@@ -15,8 +15,6 @@ export interface Repository {
     hasGoodFirstIssues: boolean;
 }
 
-// ================== Props ==================
-
 interface RepositoryCardProps {
     repo: Repository;
     viewMode: ViewMode;
