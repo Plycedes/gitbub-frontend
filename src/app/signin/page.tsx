@@ -105,7 +105,8 @@ const SignInPage = () => {
                     </div>
                 </div>
 
-                <div className="bg-transparent rounded-xl border border-2 border-gray-700 p-8">
+                <div className="bg-gray-800/30 backdrop-blur-sm rounded-xl border border-gray-700 p-8 relative overflow-hidden">
+                    <div className="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-cyan-500"></div>
                     <div className="space-y-6">
                         <InputField
                             label="Email"
