@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import {
     ExternalLink as LinkIcon,
     Star,
@@ -16,8 +16,16 @@ import {
 const OverviewTab = ({ readmeContent }: any) => {
     const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
     const [showYearDropdown, setShowYearDropdown] = useState(false);
+    const [heatmapData, setHeatmapData] = useState<any[]>([]);
+    const [totalContributions, setTotalContributions] = useState(0);
 
     const availableYears = [2024, 2023, 2022, 2021, 2020];
+
+    useEffect(() => {
+        const data = generateHeatmapData(selectedYear);
+        setHeatmapData(data);
+        setTotalContributions(data.reduce((sum, day) => sum + day.activity, 0));
+    }, [selectedYear]);
 
     // Generate heatmap data for selected year
     const generateHeatmapData = (year: any) => {
@@ -36,9 +44,6 @@ const OverviewTab = ({ readmeContent }: any) => {
         }
         return data;
     };
-
-    const heatmapData = generateHeatmapData(selectedYear);
-    const totalContributions = heatmapData.reduce((sum, day) => sum + day.activity, 0);
 
     const getActivityColor = (activity: number) => {
         if (activity === 0) return "bg-gray-800 border-gray-700";
