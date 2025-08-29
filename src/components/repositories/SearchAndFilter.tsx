@@ -1,4 +1,4 @@
-import { Language, ViewMode } from "@/app/repositories/page";
+import { Language, ViewMode } from "@/app/(pages)/repositories/page";
 import { Grid, List, Search } from "lucide-react";
 
 interface SearchFilterHeaderProps {

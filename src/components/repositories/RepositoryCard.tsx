@@ -1,4 +1,4 @@
-import { Difficulty, Language, ViewMode } from "@/app/repositories/page";
+import { Difficulty, Language, ViewMode } from "@/app/(pages)/repositories/page";
 import { CheckCircle, Star, GitFork, AlertCircle, Clock, ExternalLink } from "lucide-react";
 
 export interface Repository {
