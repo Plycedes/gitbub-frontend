@@ -424,11 +424,11 @@ const TreeView: React.FC<TreeViewProps> = ({ repoOwner, repoName, branch, curren
                         if (node.type === "directory") {
                             toggleDirectory(node.path);
                             router.push(
-                                `/repositories/${repoOwner}/${repoName}/tree/${branch}/${node.path}`
+                                `/repositories/${repoOwner}/${repoName}/tree/${branch}/?${node.path}`
                             );
                         } else {
                             router.push(
-                                `/repositories/${repoOwner}/${repoName}/blob/${branch}/${node.path}`
+                                `/repositories/${repoOwner}/${repoName}/blob/${branch}/?${node.path}`
                             );
                         }
                     }}
@@ -494,8 +494,8 @@ const TreeView: React.FC<TreeViewProps> = ({ repoOwner, repoName, branch, curren
                         onClick={() => {
                             const route =
                                 child.type === "directory"
-                                    ? `/repositories/${repoOwner}/${repoName}/tree/${branch}/${child.path}`
-                                    : `/repositories/${repoOwner}/${repoName}/blob/${branch}/${child.path}`;
+                                    ? `/repositories/${repoOwner}/${repoName}/tree/${branch}/?${child.path}`
+                                    : `/repositories/${repoOwner}/${repoName}/blob/${branch}/?${child.path}`;
                             router.push(route);
                         }}
                     >
