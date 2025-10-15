@@ -251,7 +251,6 @@ const RepositoryPage: React.FC<RepositoryPageProps> = () => {
                                         repoName={repoData.repoName}
                                         repoOwner={repoData.repoOwner}
                                         branch={repoData.branch}
-                                        currentPath={repoData.currentPath}
                                     />
                                 </div>
                             </div>

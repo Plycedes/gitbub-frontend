@@ -205,12 +205,12 @@ const FileBrowser: React.FC<FileBrowserProps> = ({
 
     const getFilePath = (fileName: string) => {
         const path = currentPath ? `${currentPath}/${fileName}` : fileName;
-        return `/repositories/${repoOwner}/${repoName}/blob/${branch}/${path}`;
+        return `/repositories/${repoOwner}/${repoName}/tree/${branch}/${encodeURIComponent(path)}`;
     };
 
     const getDirPath = (dirName: string) => {
         const path = currentPath ? `${currentPath}/${dirName}` : dirName;
-        return `/repositories/${repoOwner}/${repoName}/tree/${branch}/${path}`;
+        return `/repositories/${repoOwner}/${repoName}/tree/${branch}/${encodeURIComponent(path)}`;
     };
 
     const filteredFiles = mockFiles

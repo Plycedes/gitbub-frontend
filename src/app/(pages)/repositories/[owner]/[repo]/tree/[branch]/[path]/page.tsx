@@ -1,9 +1,7 @@
 "use client";
-// use query params to solve this issue
 
 import React, { useState, useEffect } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useParams, useRouter } from "next/navigation";
 import {
     Folder,
     FolderOpen,
@@ -11,7 +9,6 @@ import {
     File,
     Code,
     Image,
-    Archive,
     Settings,
     ChevronRight,
     ChevronDown,
@@ -19,15 +16,10 @@ import {
     Copy,
     Eye,
     Edit,
-    Share,
     MoreHorizontal,
     Search,
     X,
     GitBranch,
-    Clock,
-    User,
-    Hash,
-    ExternalLink,
 } from "lucide-react";
 
 interface FileNode {
@@ -324,13 +316,20 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
     ],
 };
 
-const TreeView: React.FC<TreeViewProps> = ({ repoOwner, repoName, branch, currentPath }) => {
+const TreeView: React.FC<TreeViewProps> = () => {
     const router = useRouter();
     const [fileTree, setFileTree] = useState<FileNode>(mockFileTree);
     const [selectedNode, setSelectedNode] = useState<FileNode | null>(null);
     const [sidebarWidth, setSidebarWidth] = useState(320);
     const [isResizing, setIsResizing] = useState(false);
     const [searchTerm, setSearchTerm] = useState("");
+
+    const params = useParams();
+
+    const repoOwner = params.owner as string;
+    const repoName = params.repo as string;
+    const branch = params.branch as string;
+    const currentPath = decodeURIComponent(params.path as string);
 
     // Find the currently selected node based on the current path
     useEffect(() => {
@@ -344,6 +343,7 @@ const TreeView: React.FC<TreeViewProps> = ({ repoOwner, repoName, branch, curren
             }
             return null;
         };
+        console.log(currentPath);
 
         const node = findNodeByPath(fileTree, currentPath);
         setSelectedNode(node);
@@ -424,11 +424,15 @@ const TreeView: React.FC<TreeViewProps> = ({ repoOwner, repoName, branch, curren
                         if (node.type === "directory") {
                             toggleDirectory(node.path);
                             router.push(
-                                `/repositories/${repoOwner}/${repoName}/tree/${branch}/?${node.path}`
+                                `/repositories/${repoOwner}/${repoName}/tree/${branch}/${encodeURIComponent(
+                                    node.path
+                                )}`
                             );
                         } else {
                             router.push(
-                                `/repositories/${repoOwner}/${repoName}/blob/${branch}/?${node.path}`
+                                `/repositories/${repoOwner}/${repoName}/tree/${branch}/${encodeURIComponent(
+                                    node.path
+                                )}`
                             );
                         }
                     }}

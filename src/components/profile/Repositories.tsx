@@ -1,5 +1,7 @@
 import React from "react";
 import { ExternalLink as LinkIcon, Star, GitBranch, Plus } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 const RepositoriesTab = () => {
     const repositories = [
@@ -59,6 +61,8 @@ const RepositoriesTab = () => {
         },
     ];
 
+    const router = useRouter();
+
     return (
         <div className="space-y-4">
             <div className="flex justify-between items-center">
@@ -78,9 +82,15 @@ const RepositoriesTab = () => {
                         <div className="flex justify-between items-start mb-4">
                             <div className="flex-1">
                                 <div className="flex items-center gap-2 mb-2">
-                                    <h3 className="text-lg font-semibold text-cyan-400 hover:text-cyan-300 cursor-pointer">
+                                    <h3
+                                        className="text-lg font-semibold text-cyan-400 hover:text-cyan-300 cursor-pointer"
+                                        onClick={() =>
+                                            router.push(`/repositories/sanji/${repo.name}`)
+                                        }
+                                    >
                                         {repo.name}
                                     </h3>
+
                                     {repo.isPrivate && (
                                         <span className="px-2 py-1 text-xs bg-gray-700 text-gray-300 rounded">
                                             Private
