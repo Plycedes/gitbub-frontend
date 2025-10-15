@@ -20,10 +20,11 @@ import {
     Filter,
     MoreHorizontal,
 } from "lucide-react";
+import { nodeType } from "@/lib/constants";
 
 interface FileItem {
     name: string;
-    type: "file" | "directory";
+    type: "file" | "dir";
     size?: number;
     lastModified: string;
     lastCommit: {
@@ -46,7 +47,7 @@ export interface FileBrowserProps {
 const mockFiles: FileItem[] = [
     {
         name: ".github",
-        type: "directory",
+        type: "dir",
         lastModified: "2 days ago",
         lastCommit: {
             message: "Add GitHub workflows for CI/CD",
@@ -57,7 +58,7 @@ const mockFiles: FileItem[] = [
     },
     {
         name: "src",
-        type: "directory",
+        type: "dir",
         lastModified: "3 hours ago",
         lastCommit: {
             message: "Refactor authentication module",
@@ -68,7 +69,7 @@ const mockFiles: FileItem[] = [
     },
     {
         name: "public",
-        type: "directory",
+        type: "dir",
         lastModified: "1 day ago",
         lastCommit: {
             message: "Update favicon and assets",
@@ -155,7 +156,7 @@ const FileBrowser: React.FC<FileBrowserProps> = ({
     const [viewMode, setViewMode] = useState<"list" | "tree">("list");
 
     const getFileIcon = (item: FileItem) => {
-        if (item.type === "directory") {
+        if (item.type === nodeType.dir) {
             return <Folder className="h-4 w-4 text-blue-500" />;
         }
 
@@ -218,7 +219,7 @@ const FileBrowser: React.FC<FileBrowserProps> = ({
         .sort((a, b) => {
             // Always show directories first
             if (a.type !== b.type) {
-                return a.type === "directory" ? -1 : 1;
+                return a.type === nodeType.dir ? -1 : 1;
             }
 
             switch (sortBy) {
@@ -351,7 +352,7 @@ const FileBrowser: React.FC<FileBrowserProps> = ({
                                 <td className="px-4 py-3">
                                     <Link
                                         href={
-                                            file.type === "directory"
+                                            file.type === nodeType.dir
                                                 ? getDirPath(file.name)
                                                 : getFilePath(file.name)
                                         }
@@ -394,7 +395,7 @@ const FileBrowser: React.FC<FileBrowserProps> = ({
                                 {/* Size */}
                                 <td className="px-4 py-3 hidden lg:table-cell">
                                     <span className="text-sm text-gray-600 dark:text-gray-400">
-                                        {file.type === "file" && file.size
+                                        {file.type === nodeType.file && file.size
                                             ? formatFileSize(file.size)
                                             : "-"}
                                     </span>
@@ -403,7 +404,7 @@ const FileBrowser: React.FC<FileBrowserProps> = ({
                                 {/* Actions */}
                                 <td className="px-4 py-3">
                                     <div className="flex items-center space-x-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                                        {file.type === "file" && (
+                                        {file.type === nodeType.file && (
                                             <>
                                                 <button
                                                     className="p-1 text-gray-400 hover:text-gray-600 dark:hover:text-gray-300 rounded"
@@ -465,7 +466,7 @@ const FileBrowser: React.FC<FileBrowserProps> = ({
                 <div className="border-t border-gray-200 dark:border-gray-700 px-4 py-3">
                     <div className="flex items-center justify-between text-sm text-gray-600 dark:text-gray-400">
                         <span>
-                            {filteredFiles.filter((f) => f.type === "directory").length}{" "}
+                            {filteredFiles.filter((f) => f.type === nodeType.dir).length}{" "}
                             directories, {filteredFiles.filter((f) => f.type === "file").length}{" "}
                             files
                         </span>

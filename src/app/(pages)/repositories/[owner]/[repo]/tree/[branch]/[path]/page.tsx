@@ -21,11 +21,12 @@ import {
     X,
     GitBranch,
 } from "lucide-react";
+import { nodeType } from "@/lib/constants";
 
 interface FileNode {
     name: string;
     path: string;
-    type: "file" | "directory";
+    type: "file" | "dir";
     size?: number;
     extension?: string;
     children?: FileNode[];
@@ -46,19 +47,19 @@ interface TreeViewProps {
 const mockFileTree: FileNode = {
     name: "",
     path: "",
-    type: "directory",
+    type: "dir",
     isExpanded: true,
     children: [
         {
             name: ".github",
             path: ".github",
-            type: "directory",
+            type: "dir",
             isExpanded: false,
             children: [
                 {
                     name: "workflows",
                     path: ".github/workflows",
-                    type: "directory",
+                    type: "dir",
                     children: [
                         {
                             name: "ci.yml",
@@ -95,13 +96,13 @@ jobs:
         {
             name: "src",
             path: "src",
-            type: "directory",
+            type: "dir",
             isExpanded: true,
             children: [
                 {
                     name: "components",
                     path: "src/components",
-                    type: "directory",
+                    type: "dir",
                     children: [
                         {
                             name: "Button.tsx",
@@ -156,7 +157,7 @@ export const Button: React.FC<ButtonProps> = ({
                 {
                     name: "utils",
                     path: "src/utils",
-                    type: "directory",
+                    type: "dir",
                     children: [
                         {
                             name: "api.ts",
@@ -212,7 +213,7 @@ export const apiClient = new ApiClient();`,
         {
             name: "public",
             path: "public",
-            type: "directory",
+            type: "dir",
             children: [
                 {
                     name: "favicon.ico",
@@ -350,7 +351,7 @@ const TreeView: React.FC<TreeViewProps> = () => {
     }, [currentPath, fileTree]);
 
     const getFileIcon = (node: FileNode) => {
-        if (node.type === "directory") {
+        if (node.type === nodeType.dir) {
             return node.isExpanded ? (
                 <FolderOpen className="h-4 w-4 text-blue-500" />
             ) : (
@@ -385,7 +386,7 @@ const TreeView: React.FC<TreeViewProps> = () => {
 
     const toggleDirectory = (nodePath: string) => {
         const toggleNode = (node: FileNode): FileNode => {
-            if (node.path === nodePath && node.type === "directory") {
+            if (node.path === nodePath && node.type === nodeType.dir) {
                 return { ...node, isExpanded: !node.isExpanded };
             }
             if (node.children) {
@@ -421,7 +422,7 @@ const TreeView: React.FC<TreeViewProps> = () => {
                     }`}
                     style={{ paddingLeft: `${depth * 16 + 8}px` }}
                     onClick={() => {
-                        if (node.type === "directory") {
+                        if (node.type === nodeType.dir) {
                             toggleDirectory(node.path);
                             router.push(
                                 `/repositories/${repoOwner}/${repoName}/tree/${branch}/${encodeURIComponent(
@@ -437,7 +438,7 @@ const TreeView: React.FC<TreeViewProps> = () => {
                         }
                     }}
                 >
-                    {node.type === "directory" && (
+                    {node.type === nodeType.dir && (
                         <button
                             className="p-0.5 hover:bg-gray-200 dark:hover:bg-gray-600 rounded"
                             onClick={(e) => {
@@ -456,7 +457,7 @@ const TreeView: React.FC<TreeViewProps> = () => {
                     <span className="text-sm truncate flex-1">{node.name}</span>
                 </div>
 
-                {node.type === "directory" && node.isExpanded && node.children && (
+                {node.type === nodeType.dir && node.isExpanded && node.children && (
                     <div>{node.children.map((child) => renderTreeNode(child, depth + 1))}</div>
                 )}
             </div>
@@ -497,9 +498,13 @@ const TreeView: React.FC<TreeViewProps> = () => {
                         className="flex items-center justify-between p-3 bg-gray-50 dark:bg-gray-800 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-colors cursor-pointer"
                         onClick={() => {
                             const route =
-                                child.type === "directory"
-                                    ? `/repositories/${repoOwner}/${repoName}/tree/${branch}/?${child.path}`
-                                    : `/repositories/${repoOwner}/${repoName}/blob/${branch}/?${child.path}`;
+                                child.type === nodeType.dir
+                                    ? `/repositories/${repoOwner}/${repoName}/tree/${branch}/${encodeURIComponent(
+                                          child.path
+                                      )}`
+                                    : `/repositories/${repoOwner}/${repoName}/tree/${branch}/${encodeURIComponent(
+                                          child.path
+                                      )}`;
                             router.push(route);
                         }}
                     >
